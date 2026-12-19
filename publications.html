@@ -4,23 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Publications — Sunday Aspita Abraham</title>
-    <meta name="description" content="Selected publications and research papers by Sunday Aspita Abraham.">
+    <meta name="description" content="Publications, manuscripts in preparation, and conference presentations by Sunday Aspita Abraham: plant disease detection (PMLR 319), DDoS detection (ICMLDE 2026, LAUTECH 2026), AfriKnow, ProverbGap, and When Models Disagree.">
+    <meta name="theme-color" content="#ffffff">
     <link rel="stylesheet" href="css/style.css">
     <link rel="canonical" href="https://saaga23.github.io/publications.html">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <nav class="navbar">
         <div class="nav-container">
             <a href="index.html" class="nav-logo">S.A. Abraham</a>
-            <button class="nav-toggle" aria-label="Toggle navigation">
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-menu">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
-            <ul class="nav-menu">
+            <ul class="nav-menu" id="nav-menu">
                 <li><a href="index.html" class="nav-link">Home</a></li>
                 <li><a href="research.html" class="nav-link">Research</a></li>
-                <li><a href="publications.html" class="nav-link active">Publications</a></li>
+                <li><a href="publications.html" class="nav-link active" aria-current="page">Publications</a></li>
                 <li><a href="projects.html" class="nav-link">Projects</a></li>
                 <li><a href="talks.html" class="nav-link">Talks</a></li>
                 <li><a href="cv.html" class="nav-link">CV</a></li>
@@ -29,25 +32,42 @@
         </div>
     </nav>
 
-    <main>
+    <main id="main">
         <section class="section">
             <div class="container">
                 <h1>Publications</h1>
-                <p class="section-lead">A complete list of research works. Status badges reflect the verified state of each submission.</p>
+                <p class="section-lead">Peer-reviewed papers, manuscripts in preparation, presentations, and submissions. Status badges reflect the verified state of each work, and links point to papers, code, or data where available.</p>
 
+                <h2 class="subheading">Published &amp; Accepted</h2>
                 <div class="publication-list">
                     <article class="publication-card">
                         <h3>Bridging the Domain Gap: Transfer Learning and Aggressive Fine-Tuning for Robust Plant Disease Detection in Low-Resource African Agriculture</h3>
-                        <p class="pub-meta">Sunday Aspita Abraham, Olanloye Dauda Odunayo, Abidemi Emmanuel Adeniyi, Qurrat Ul Ain Mughal — <em>Proceedings of Machine Learning Research 319</em> (2026)</p>
+                        <p class="pub-meta">Sunday Aspita Abraham, Olanloye Dauda Odunayo, Abidemi Emmanuel Adeniyi, Qurrat Ul Ain Mughal — <em>Proceedings of Machine Learning Research 319</em>, IndabaX Nigeria 2026</p>
                         <p class="pub-status"><span class="badge badge-published">Published</span></p>
                         <p>Field-collected dataset from real farms in southwestern Nigeria. Two-phase progressive fine-tuning of MobileNetV2 pushes tomato accuracy from 34.69% to 97.96% and cassava from 52.42% to 98.39%. Key insight: in low-resource agriculture, training discipline matters more than architecture choice.</p>
                         <div class="pub-meta-details">
-                            <span>Dataset: 1,742 photographs (Ibadan & Osun States)</span>
-                            <span>Hardware: Free Kaggle CPU (no GPU)</span>
+                            <span>Dataset: 1,742 photographs (Osun &amp; Oyo States, incl. IITA Ibadan)</span>
+                            <span>Hardware: free Kaggle CPU (no GPU)</span>
                         </div>
                         <div class="pub-links">
-                            <a href="http://proceedings.mlr.press/v319/abraham26a.html" target="_blank" rel="noopener">Paper</a>
-                            <a href="https://github.com/saaga23/plant_disease_detection_web_app" target="_blank" rel="noopener">Code</a>
+                            <a href="https://proceedings.mlr.press/v319/abraham26a.html" target="_blank" rel="noopener">Paper</a>
+                            <a href="https://github.com/saaga23/plant-disease-indabax2026" target="_blank" rel="noopener">Training Code</a>
+                            <a href="https://github.com/saaga23/plant_disease_detection_web_app" target="_blank" rel="noopener">Web App</a>
+                        </div>
+                    </article>
+
+                    <article class="publication-card">
+                        <h3>Resource Efficient Ensemble Machine Learning for Multi-Protocol DDoS Attack Detection in Healthcare IoT Networks</h3>
+                        <p class="pub-meta">Adetoye A. Adeyemo, Olakunle Sunday Afolabi, Abraham Sunday Aspita, Sunday A. Ajagbe — <em>International Conference on Machine Learning and Data Engineering (ICMLDE) 2026</em>, Dehradun, India</p>
+                        <p class="pub-status"><span class="badge badge-accepted">Accepted</span></p>
+                        <p>A fair comparison of four tree ensembles — Random Forest, XGBoost, LightGBM and CatBoost — for multi-protocol DDoS detection on CICIDS2017 and CICIDS2018 under natural class imbalance. CatBoost processed 1,106,411 flows/s in a 0.12 MB model (about 12.5× Random Forest's 88,387 flows/s in 1.58 MB), with a false-alarm rate of 0.000102 on CICIDS2017 and MCC 0.99–1.00 across both datasets. The target is a small detector that fits a low-memory healthcare IoT gateway.</p>
+                        <div class="pub-meta-details">
+                            <span>Venue: November 2026, Dehradun (attended virtually)</span>
+                            <span>Data: CICIDS2017 &amp; CICIDS2018</span>
+                            <span>Role: co-author</span>
+                        </div>
+                        <div class="pub-links">
+                            <a href="https://www.icmlde.org/" target="_blank" rel="noopener">Conference</a>
                         </div>
                     </article>
 
@@ -55,7 +75,7 @@
                         <h3>Graph Spectral Entropy: A Neuro-Symbolic Quality Control Metric for Industrial Generative AI Safety Instruction Verification</h3>
                         <p class="pub-meta">Sunday Aspita Abraham — <em>IEEE IES Generative AI Challenge 2026</em></p>
                         <p class="pub-status"><span class="badge badge-accepted">Selected for challenge track</span></p>
-                        <p>Proposes Graph Spectral Entropy (GSE), a neuro-symbolic metric operating on the signed Laplacian of sentence dependency-parse graphs to detect safety-critical semantic corruption in LLM-generated industrial text. Hybrid classifier achieves ROC-AUC 0.903 (F1=0.835) on 1,191 OSHA sentence pairs, outperforming BLEU (0.612) and BERTScore (0.622) by ~0.29 AUC points. Produces bootstrap confidence intervals compatible with EU AI Act Article 9.</p>
+                        <p>Proposes Graph Spectral Entropy (GSE), a neuro-symbolic metric operating on the signed Laplacian of sentence dependency-parse graphs to detect safety-critical semantic corruption in LLM-generated industrial text. The hybrid classifier achieves ROC-AUC 0.903 (F1 = 0.835) on 1,191 OSHA sentence pairs, outperforming BLEU (0.612) and BERTScore (0.622) by ~0.29 AUC points, and produces bootstrap confidence intervals compatible with EU AI Act Article 9.</p>
                         <div class="pub-meta-details">
                             <span>Dataset: 1,191 sentence pairs (29 CFR Part 1910)</span>
                             <span>Latency: &lt;10 ms per pair</span>
@@ -64,50 +84,113 @@
                             <a href="https://github.com/saaga23/mech-interp-safety-demo" target="_blank" rel="noopener">Code</a>
                         </div>
                     </article>
+                </div>
 
+                <h2 class="subheading">Manuscripts in Preparation</h2>
+                <div class="publication-list">
                     <article class="publication-card">
-                        <h3>AfriKnow: Calibration Disparity on Culturally Sensitive African versus European Knowledge in LLMs from Two Families</h3>
-                        <p class="pub-meta">Sunday Aspita Abraham — <em>In preparation</em></p>
+                        <h3>Source-Controlled Benchmark Construction as a Validity Requirement for Regional Calibration Audits</h3>
+                        <p class="pub-meta">Sunday Aspita Abraham — AfriKnow project — <em>In preparation</em> (planned ACL 2027 submission)</p>
                         <p class="pub-status"><span class="badge badge-wip">In Preparation</span></p>
-                        <p>A 2,520-record calibration audit of seven LLMs using Global-MMLU African vs European splits. Finds that the previously reported "Africa is overconfident" pattern is largely an artifact of benchmark source selection. Deployed end-to-end at ~$0.66 with zero human annotation. Targeting COLING 2027.</p>
+                        <p>Most studies that report regional overconfidence compare African questions from one benchmark against European questions from another, mixing region with benchmark source. This audit holds source constant: a matched 180-item Global-MMLU subset (90 Africa, 90 Europe) evaluated across seven LLMs (2,520 model–question records). Under source control the “Africa overconfidence” signature does not appear — accuracy 87.5% vs 85.6% (p = .364); wrong-answer confidence 0.761 vs 0.832 (permutation p = .726); confident errors 10.5% vs 13.6%. Calibration varies strongly by model, not uniformly by region. Minimum detectable effect d ≈ 0.43 at 80% power.</p>
+                        <div class="pub-meta-details">
+                            <span>Dataset: 180 matched items, hash-frozen</span>
+                            <span>LLMs: 7 via OpenRouter</span>
+                            <span>Cost: ~$0.66, zero human annotation</span>
+                        </div>
                         <div class="pub-links">
-                            <a href="https://github.com/saaga23/afriknow" target="_blank" rel="noopener">Code</a>
+                            <a href="https://github.com/saaga23/source-controlled-regional-calibration" target="_blank" rel="noopener">Code &amp; Data</a>
+                            <a href="https://github.com/saaga23/afriknow" target="_blank" rel="noopener">Earlier Audit</a>
                         </div>
                     </article>
 
                     <article class="publication-card">
-                        <h3>ProverbEval-Yoruba: Cultural Reasoning Evaluation</h3>
-                        <p class="pub-meta">Sunday Aspita Abraham — <em>In preparation — targeting EACL 2027</em></p>
+                        <h3>ProverbGap: Can Language Models Understand What Proverbs Mean?</h3>
+                        <p class="pub-meta">ProverbGap team (lead: Sunday Aspita Abraham) — ML Collective — <em>Working paper</em></p>
+                        <p class="pub-status"><span class="badge badge-wip">Working Paper</span></p>
+                        <p>Asks whether LLMs grasp the culturally grounded meaning of Yoruba and Arabic proverbs, not only their translation. The collected corpus holds English (2,278), Arabic (913) and Yoruba (3,974) proverb records (March–May 2026). In a 180-question pilot (15 proverbs), four auditing models confidently agreed on a wrong answer in 27.8% (50/180) of questions — reported as a weakness of the items rather than discarded. Phase 2 design is under review; no human annotations have been collected yet.</p>
+                        <div class="pub-meta-details">
+                            <span>Corpus: English 2,278 · Arabic 913 · Yoruba 3,974 records</span>
+                            <span>Pilot: 180 questions from 15 proverbs</span>
+                        </div>
+                        <div class="pub-links">
+                            <a href="https://github.com/saaga23/proverbgap-cultural-reasoning" target="_blank" rel="noopener">Research Record</a>
+                        </div>
+                    </article>
+
+                    <article class="publication-card">
+                        <h3>When Models Disagree: Evidence from African-Language Machine Translation</h3>
+                        <p class="pub-meta">Sunday Aspita Abraham — <em>In preparation</em> (2027 venue)</p>
                         <p class="pub-status"><span class="badge badge-wip">In Preparation</span></p>
-                        <p>A 3,000+ Yoruba proverb benchmark with expert human validation measuring whether LLMs understand culturally embedded meaning or rely on Westernized shortcuts. Benchmarks GPT-4o, Gemini, and DeepSeek under explicit Chain-of-Thought prompting.</p>
+                        <p>Audits cross-provider disagreement as a reference-free quality-estimation signal for African-language MT: 1,012 FLORES-200 English sentences translated into Yoruba, Swahili and Hausa by five LLM providers via OpenRouter. Semantic-cluster entropy (CMDE) over LaBSE embeddings discriminates metric-flagged low quality weakly (AUC 0.631, 95% CI 0.611–0.649) and does not beat simple baselines (SelfCheck-style 0.667, lexical overlap 0.672, chrF-entropy 0.668). Against human direct assessment correlations are weak (Yoruba ρ = −0.181, Hausa −0.092, Swahili −0.012), and once ensemble mean quality is controlled the residual AUC is 0.463 — below chance. Conclusion: a conditional, ensemble-dependent heuristic, not a universal quality metric.</p>
+                        <div class="pub-meta-details">
+                            <span>1,012 sentences × 3 languages × 5 providers</span>
+                            <span>Provider success: Qwen 48.2% – Mistral 76.8%</span>
+                        </div>
+                        <div class="pub-links">
+                            <a href="https://github.com/saaga23/when-models-disagree" target="_blank" rel="noopener">Code &amp; Data</a>
+                        </div>
                     </article>
 
                     <article class="publication-card">
                         <h3>AraBLOOM: A Cognitive-Structured Benchmark for Arabic Document Understanding</h3>
-                        <p class="pub-meta">Sunday Aspita Abraham et al. — <em>In preparation</em></p>
+                        <p class="pub-meta">AraBLOOM team — Sunday Aspita Abraham — <em>In preparation</em></p>
                         <p class="pub-status"><span class="badge badge-wip">In Preparation</span></p>
-                        <p>Co-authoring the AraBLOOM Arabic document understanding benchmark. Built a public Gradio leaderboard on Hugging Face Spaces supporting reproducible evaluation of Arabic OCR and document-understanding models. Paper manuscript in preparation.</p>
+                        <p>Co-authoring the AraBLOOM (formerly ADIP) Arabic document understanding benchmark. Built a public Gradio leaderboard on Hugging Face Spaces comparing results from an open Arabic Document AI benchmark, supporting reproducible evaluation of Arabic OCR and document-understanding models.</p>
+                        <div class="pub-links">
+                            <a href="https://huggingface.co/spaces/saaga/adip-ocr-leaderboard" target="_blank" rel="noopener">Leaderboard</a>
+                        </div>
                     </article>
+                </div>
 
+                <h2 class="subheading">Conference Presentations &amp; Posters</h2>
+                <div class="publication-list">
                     <article class="publication-card">
-                        <h3>Beyond Hallucination: Parameter-Free Retrieval Outperforms Distilled Transformers in Low-Resource Yoruba Translation</h3>
-                        <p class="pub-meta">Sunday Aspita Abraham — <em>IndabaX Nigeria 2026</em>, Track 9: NLP & Low-Resource Languages</p>
-                        <p class="pub-status"><span class="badge badge-wip">Not Accepted</span></p>
-                        <p>A two-stage BM25 + NCD re-ranking pipeline achieves BLEU 32.40 vs NLLB-200-600M's 8.78 on OPUS-100 Yoruba. Bootstrap resampling (N=1,000) confirms statistical significance (p &lt; 0.05). Demonstrates green AI and hallucination-resistant translation on commodity CPUs.</p>
-                    </article>
-
-                    <article class="publication-card">
-                        <h3>What Happens to AI When the Lights Go Out? Infrastructure-Aware Robustness Benchmarking of Vision & NLP Models Under African Deployment Conditions</h3>
-                        <p class="pub-meta">Sunday Aspita Abraham — <em>Data Science Africa (DSA) 2026</em>, Makerere University, Kampala</p>
+                        <h3>Flow Similarity Graph Based Graph Convolutional Network for Intelligent DDoS Attack Detection in Software Defined Networks</h3>
+                        <p class="pub-meta">Adetoye A. Adeyemo, Aspita Abraham Sunday, Sunday A. Ajagbe, Adeyinka O. Abiodun, Ozichi N. Emuoyibofarhe — <em>11th International Multitrack Conference on A.I. Innovations and Its Interdisciplinary Application</em>, LAUTECH, Ogbomoso, Nigeria</p>
                         <p class="pub-status"><span class="badge badge-presented">Oral Presentation</span></p>
-                        <p>Benchmarked robustness and performance degradation of CV and NLP models under simulated infrastructure failures and power grid challenges typical of African deployment environments. Oral presentation delivered 20–24 July 2026. Travel and logistics fully covered by Makerere University.</p>
+                        <p>A k-NN flow-similarity graph (k = 5) over a balanced 20,000-flow CICIDS2017 subset (68 features; 4,000 held-out test flows). The GCN classified 3,995 of 4,000 test flows correctly — 99.88% accuracy, AUC 0.9999, F1 99.87% — with Random Forest at 99.98% on the same split. Measured GCN inference was 0.0030 s vs 0.0762 s for Random Forest in this setup (GCN on a Tesla T4 GPU, RF on CPU; inference only, not a hardware-matched benchmark). No live SDN testbed or ablation study was included.</p>
+                        <div class="pub-meta-details">
+                            <span>Presented: 20–22 October 2026</span>
+                            <span>Data: CICIDS2017, 20,000 flows (10k DDoS / 10k benign)</span>
+                        </div>
+                        <div class="pub-links">
+                            <a href="https://flash.lautech.edu.ng/11th-international-multitrack-conference-mobile-e-services" target="_blank" rel="noopener">Conference</a>
+                        </div>
+                    </article>
+
+                    <article class="publication-card">
+                        <h3>What Happens to AI When the Lights Go Out? Infrastructure-Aware Robustness Benchmarking of Vision and NLP Models Under African Deployment Conditions</h3>
+                        <p class="pub-meta">Sunday Aspita Abraham, Jesuyanmife Egbewale — <em>Data Science Africa (DSA) 2026</em>, Makerere University, Kampala</p>
+                        <p class="pub-status"><span class="badge badge-presented">Oral Presentation</span></p>
+                        <p>Around 900 controlled experiments (10 seeds, five severity levels) benchmarked vision and NLP models under noise drawn from African deployment conditions. Simulated low light cut vision accuracy by 59–71 percentage points, while JPEG compression cost less than 7 points: noise type mattered far more than noise intensity. Oral presentation delivered 20–24 July 2026; travel and logistics covered by Makerere University.</p>
+                        <div class="pub-links">
+                            <a href="https://www.datascienceafrica.org/dsa-summer-schools/dsa-2026-workshop-schedule" target="_blank" rel="noopener">Programme</a>
+                        </div>
                     </article>
 
                     <article class="publication-card">
                         <h3>Bridging Data Gaps with AI: Cross-Sectoral Deployment of Machine Learning for Public Health, Defense, and Agriculture in Nigeria</h3>
-                        <p class="pub-meta">Sunday Aspita Abraham — <em>ANSHK Research Forum 2025</em>, Hong Kong</p>
-                        <p class="pub-status"><span class="badge badge-presented">Presented</span></p>
-                        <p>Presented cross-sectoral ML deployment work spanning public health, defense, and agriculture in Nigeria at ANSHK Research Forum 2025, 9 August 2025.</p>
+                        <p class="pub-meta">Sunday Aspita Abraham — <em>ANSHK Research Forum 2025</em>, Association of Nigerian Scholars in Hong Kong (virtual)</p>
+                        <p class="pub-status"><span class="badge badge-presented">Top Presenter</span></p>
+                        <p>Presented cross-sectoral ML deployment work spanning public health, defense, and agriculture in Nigeria at the ANSHK Research Forum 2025, 9 August 2025. Recognised as Top Presenter.</p>
+                    </article>
+
+                    <article class="publication-card">
+                        <h3>Harnessing Artificial Intelligence for Public Health Insights: A Machine Learning Approach to Vaccine Adoption Patterns in Nigeria</h3>
+                        <p class="pub-meta">AI in Health Africa Conference, Makerere University (2025)</p>
+                        <p class="pub-status"><span class="badge badge-poster">Poster</span></p>
+                        <p>Poster presentation on machine-learning approaches to understanding vaccine adoption patterns in Nigeria.</p>
+                    </article>
+                </div>
+
+                <h2 class="subheading">Submissions</h2>
+                <div class="publication-list">
+                    <article class="publication-card">
+                        <h3>Beyond Hallucination: Parameter-Free Retrieval Outperforms Distilled Transformers in Low-Resource Yoruba Translation</h3>
+                        <p class="pub-meta">Sunday Aspita Abraham — <em>IndabaX Nigeria 2026</em>, Track 9: NLP &amp; Low-Resource Languages</p>
+                        <p class="pub-status"><span class="badge badge-wip">Not Accepted</span></p>
+                        <p>A two-stage BM25 + NCD re-ranking pipeline achieves BLEU 32.40 vs NLLB-200-600M's 8.78 on OPUS-100 Yoruba. Bootstrap resampling (N = 1,000) confirms statistical significance (p &lt; 0.05). Demonstrates parameter-free, hallucination-resistant translation on commodity CPUs.</p>
                     </article>
                 </div>
             </div>
@@ -116,7 +199,14 @@
 
     <footer class="footer">
         <div class="container">
-            <p> Sunday Aspita Abraham. Built with care. Last updated: August 2026.</p>
+            <p class="footer-links">
+                <a href="https://github.com/saaga23" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://scholar.google.com/citations?user=jpFcUVcAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+                <a href="https://huggingface.co/saaga" target="_blank" rel="noopener">Hugging Face</a>
+                <a href="https://www.linkedin.com/in/aspita-sunday-0b63051b3/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="mailto:godwinsunday11223@gmail.com">Email</a>
+            </p>
+            <p>© 2026 Sunday Aspita Abraham · Last updated: December 2026</p>
         </div>
     </footer>
 

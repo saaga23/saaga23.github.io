@@ -4,22 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Research — Sunday Aspita Abraham</title>
-    <meta name="description" content="Research interests, themes, and methodology of Sunday Aspita Abraham.">
+    <meta name="description" content="Research themes of Sunday Aspita Abraham: low-resource NLP and African language technology, LLM evaluation and calibration, AI safety, computer vision for agriculture, and efficient deployment.">
+    <meta name="theme-color" content="#ffffff">
     <link rel="stylesheet" href="css/style.css">
     <link rel="canonical" href="https://saaga23.github.io/research.html">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <nav class="navbar">
         <div class="nav-container">
             <a href="index.html" class="nav-logo">S.A. Abraham</a>
-            <button class="nav-toggle" aria-label="Toggle navigation">
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-menu">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
-            <ul class="nav-menu">
+            <ul class="nav-menu" id="nav-menu">
                 <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="research.html" class="nav-link active">Research</a></li>
+                <li><a href="research.html" class="nav-link active" aria-current="page">Research</a></li>
                 <li><a href="publications.html" class="nav-link">Publications</a></li>
                 <li><a href="projects.html" class="nav-link">Projects</a></li>
                 <li><a href="talks.html" class="nav-link">Talks</a></li>
@@ -29,47 +32,59 @@
         </div>
     </nav>
 
-    <main>
+    <main id="main">
         <section class="section">
             <div class="container">
                 <h1>Research</h1>
-                <p class="section-lead">My research investigates how AI systems perform in low-resource, African, and safety-critical contexts — and builds practical tools that make them more reliable.</p>
+                <p class="section-lead">I build and evaluate reliable AI for African users. My work asks whether models hold up in low-resource, African, and safety-critical contexts — and builds practical tools that make them more reliable.</p>
 
                 <div class="research-themes">
                     <div class="theme-card">
-                        <h3>Low-Resource NLP & African Language Technology</h3>
-                        <p>I work on NLP for languages with limited digital resources, particularly Yoruba. My work asks whether we can build effective translation and reasoning systems without expensive neural generation — and whether parameter-free methods can outperform distilled transformers on commodity hardware.</p>
-                        <p><strong>Evidence:</strong> Beyond Hallucination (IndabaX), ProverbEval-Yoruba (in preparation, EACL 2027 target), AfriKnow (in preparation, COLING 2027 target).</p>
+                        <h3>Low-Resource NLP &amp; African Language Technology</h3>
+                        <p>I work on NLP for languages with limited digital resources, particularly Yoruba, alongside Swahili, Hausa and Arabic. I ask whether models understand culturally embedded meaning rather than surface wording, and whether strong translation and evaluation systems need expensive neural generation at all.</p>
+                        <p><strong>Evidence:</strong> ProverbGap (Yoruba &amp; Arabic proverb evaluation), When Models Disagree (Yoruba, Swahili, Hausa MT evaluation), Beyond Hallucination (IndabaX Nigeria 2026).</p>
                     </div>
 
                     <div class="theme-card">
-                        <h3>LLM Evaluation & Calibration</h3>
-                        <p>I design benchmarks that expose hidden failures in large language models. My AfriKnow audit asks whether LLMs are systematically overconfident about African knowledge — and finds that the popular narrative is mostly an artifact of benchmark design, not model bias.</p>
-                        <p><strong>Evidence:</strong> AfriKnow (in preparation, COLING 2027 target), ProverbEval-Yoruba (in preparation, EACL 2027 target).</p>
+                        <h3>LLM Evaluation &amp; Calibration</h3>
+                        <p>I design audits that test whether claimed model failures survive a fair comparison. My AfriKnow audit examined whether LLMs are overconfident about African knowledge, and found that the popular narrative is largely an artifact of comparing different benchmark sources — under source control, the regional gap does not appear.</p>
+                        <p><strong>Evidence:</strong> AfriKnow: Source-Controlled Regional Calibration (in preparation, ACL 2027 target), When Models Disagree (in preparation, 2027 venue).</p>
                     </div>
 
                     <div class="theme-card">
-                        <h3>AI Safety & Industrial Verification</h3>
+                        <h3>Robustness Under Real Deployment Conditions</h3>
+                        <p>Models are usually tested on clean data. I benchmark what happens under conditions common in African deployments — low light, cheap scanners, compression, and multilingual keyboards — and build voice and vision systems that hold up in those settings.</p>
+                        <p><strong>Evidence:</strong> Infrastructure-Aware Robustness Benchmarking (DSA 2026 oral; ~900 controlled experiments; low light cut vision accuracy by 59–71 points, JPEG compression by under 7), AfriVoice Triage (WER 0.603 on 120 real code-switched utterances).</p>
+                    </div>
+
+                    <div class="theme-card">
+                        <h3>AI Safety &amp; Industrial Verification</h3>
                         <p>I build neuro-symbolic quality-control metrics for safety-critical AI outputs. My Graph Spectral Entropy metric detects semantic corruption in LLM-generated industrial safety instructions before they reach human operators.</p>
-                        <p><strong>Evidence:</strong> Graph Spectral Entropy (IEEE IES Generative AI Challenge 2026, selected for challenge track), mechanistic interpretability demos.</p>
+                        <p><strong>Evidence:</strong> Graph Spectral Entropy (IEEE IES Generative AI Challenge 2026, selected for challenge track, ROC-AUC 0.903), mechanistic interpretability demos.</p>
                     </div>
 
                     <div class="theme-card">
                         <h3>Computer Vision for African Agriculture</h3>
-                        <p>I apply transfer learning to plant disease detection using field photographs from Nigerian farms. The central finding: in low-resource agriculture, training discipline (progressive fine-tuning protocols, aggressive regularization) matters more than choosing a larger architecture.</p>
-                        <p><strong>Evidence:</strong> Plant Disease Detection (PMLR 319, 2026).</p>
+                        <p>I apply transfer learning to plant disease detection using field photographs from Nigerian farms. The central finding: in low-resource agriculture, training discipline (progressive fine-tuning, careful splits) matters more than choosing a larger architecture.</p>
+                        <p><strong>Evidence:</strong> Plant Disease Detection (PMLR 319, 2026; 1,742 field photographs; 97.96% tomato, 98.39% cassava).</p>
                     </div>
 
                     <div class="theme-card">
-                        <h3>Green AI & Efficient Deployment</h3>
-                        <p>I advocate for AI systems that run on commodity CPUs and free-tier hardware. My work on parameter-free retrieval, progressive fine-tuning, and Rust-based systems reflects a commitment to making AI accessible in infrastructure-constrained environments.</p>
-                        <p><strong>Evidence:</strong> context-rs (Rust Africa Hackathon), Kaggle CPU-trained plant disease model, BM25+NCD Yoruba translation pipeline.</p>
+                        <h3>Cultural AI &amp; Benchmark Validity</h3>
+                        <p>I investigate whether benchmarks measure what they claim. That means examining which cultural domains a benchmark actually covers, whether item difficulty comes from culture or from translation, and whether models rely on cultural shortcuts.</p>
+                        <p><strong>Evidence:</strong> African Cultural-Evidence Mapping (2,312-record corpus across all 56 chapters of Murdock's 1959 African Classification), ProverbGap, AfriKnow.</p>
                     </div>
 
                     <div class="theme-card">
-                        <h3>Cultural AI & Westernized Bias</h3>
-                        <p>I investigate whether state-of-the-art LLMs truly understand non-Western knowledge or whether they rely on cultural shortcuts. This includes benchmarking proverbs, calibrating knowledge across cultures, and designing evaluation protocols that surface Westernized bias.</p>
-                        <p><strong>Evidence:</strong> ProverbEval-Yoruba, AfriKnow.</p>
+                        <h3>Green AI &amp; Efficient Deployment</h3>
+                        <p>I advocate for AI systems that run on commodity hardware and free tiers. My work on parameter-free retrieval, CPU-trained vision models, and lightweight ensemble detectors reflects a commitment to AI that is accessible in infrastructure-constrained environments.</p>
+                        <p><strong>Evidence:</strong> context-rs (Rust CLI, Rust Africa Hackathon 2026), CPU-trained plant disease model, BM25+NCD Yoruba translation pipeline, CatBoost detector in 0.12 MB (ICMLDE 2026).</p>
+                    </div>
+
+                    <div class="theme-card">
+                        <h3>Security &amp; Efficiency of Network Defenses</h3>
+                        <p>With collaborators at Abiola Ajimobi Technical University, the University of Abuja and the University of Zululand, I study lightweight DDoS detection for healthcare IoT gateways and software-defined networks — measuring accuracy, false-alarm rate, model size and throughput alongside one another.</p>
+                        <p><strong>Evidence:</strong> ICMLDE 2026 accepted paper (CatBoost, 1,106,411 flows/s, 0.12 MB), LAUTECH 2026 presentation (flow-similarity GCN, 99.88% on 4,000 test flows).</p>
                     </div>
                 </div>
 
@@ -83,7 +98,14 @@
 
     <footer class="footer">
         <div class="container">
-            <p> Sunday Aspita Abraham. Built with care. Last updated: August 2026.</p>
+            <p class="footer-links">
+                <a href="https://github.com/saaga23" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://scholar.google.com/citations?user=jpFcUVcAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+                <a href="https://huggingface.co/saaga" target="_blank" rel="noopener">Hugging Face</a>
+                <a href="https://www.linkedin.com/in/aspita-sunday-0b63051b3/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="mailto:godwinsunday11223@gmail.com">Email</a>
+            </p>
+            <p>© 2026 Sunday Aspita Abraham · Last updated: December 2026</p>
         </div>
     </footer>
 

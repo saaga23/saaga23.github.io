@@ -4,24 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects — Sunday Aspita Abraham</title>
-    <meta name="description" content="Selected research and engineering projects by Sunday Aspita Abraham.">
+    <meta name="description" content="Research and engineering projects by Sunday Aspita Abraham: plant disease detection, AfriKnow, ProverbGap, When Models Disagree, Graph Spectral Entropy, AfriVoice Triage, Arabic Document AI leaderboard, and more.">
+    <meta name="theme-color" content="#ffffff">
     <link rel="stylesheet" href="css/style.css">
     <link rel="canonical" href="https://saaga23.github.io/projects.html">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <nav class="navbar">
         <div class="nav-container">
             <a href="index.html" class="nav-logo">S.A. Abraham</a>
-            <button class="nav-toggle" aria-label="Toggle navigation">
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-menu">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
-            <ul class="nav-menu">
+            <ul class="nav-menu" id="nav-menu">
                 <li><a href="index.html" class="nav-link">Home</a></li>
                 <li><a href="research.html" class="nav-link">Research</a></li>
                 <li><a href="publications.html" class="nav-link">Publications</a></li>
-                <li><a href="projects.html" class="nav-link active">Projects</a></li>
+                <li><a href="projects.html" class="nav-link active" aria-current="page">Projects</a></li>
                 <li><a href="talks.html" class="nav-link">Talks</a></li>
                 <li><a href="cv.html" class="nav-link">CV</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
@@ -29,11 +32,11 @@
         </div>
     </nav>
 
-    <main>
+    <main id="main">
         <section class="section">
             <div class="container">
                 <h1>Projects</h1>
-                <p class="section-lead">Selected research and engineering projects. Each is built from scratch, documented, and linked to public evidence.</p>
+                <p class="section-lead">Research and engineering projects, each linked to public evidence where it exists. Statuses are stated plainly: finished results sit alongside work in progress and one audit with no results yet.</p>
 
                 <div class="project-grid">
                     <article class="project-card">
@@ -42,11 +45,52 @@
                             <span class="project-tag">Computer Vision · Agriculture</span>
                         </div>
                         <p class="project-problem"><strong>Problem:</strong> Smallholder farmers in Nigeria lose up to 80% of crops to undiagnosed diseases. Existing tools are not trained on African field conditions.</p>
-                        <p class="project-approach"><strong>Approach:</strong> Built a CNN-based detection system using MobileNetV2 trained on 1,742 manually collected field photographs from Ibadan and Osun States, Nigeria. Two-phase progressive fine-tuning (frozen backbone → unfreeze top 50%). Delivered as a web app (Python/Streamlit) and an Android mobile app (Java).</p>
-                        <p class="project-result"><strong>Result:</strong> 97.96% tomato accuracy, 98.39% cassava accuracy — all on free Kaggle CPU hardware. Published at PMLR 2026. Dataset and models publicly available.</p>
+                        <p class="project-approach"><strong>Approach:</strong> Trained MobileNetV2 on 1,742 field photographs collected on farms in Osun and Oyo States, including IITA Ibadan. Removed duplicates with MD5 hashing, made a fixed-seed stratified 70/20/10 split, and fine-tuned in two phases (frozen backbone → unfreeze top 50%). Delivered as a web app (Python/Streamlit) and an Android app (Java, TensorFlow Lite).</p>
+                        <p class="project-result"><strong>Result:</strong> 97.96% tomato and 98.39% cassava accuracy on held-out field photographs, trained on free Kaggle CPU hardware. First-author paper at PMLR 319 (2026).</p>
                         <div class="project-links">
+                            <a href="https://proceedings.mlr.press/v319/abraham26a.html" target="_blank" rel="noopener">Paper</a>
+                            <a href="https://github.com/saaga23/plant-disease-indabax2026" target="_blank" rel="noopener">Training Code</a>
                             <a href="https://github.com/saaga23/plant_disease_detection_web_app" target="_blank" rel="noopener">Web App</a>
-                            <a href="http://proceedings.mlr.press/v319/abraham26a.html" target="_blank" rel="noopener">Paper</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-header">
+                            <h3>AfriKnow: Source-Controlled Regional Calibration</h3>
+                            <span class="project-tag">LLM Evaluation · Calibration</span>
+                        </div>
+                        <p class="project-problem"><strong>Problem:</strong> Are LLMs systematically overconfident about African knowledge? Earlier studies compared African questions from one benchmark against European questions from another, so region and benchmark source changed together.</p>
+                        <p class="project-approach"><strong>Approach:</strong> Built a source-controlled audit: 180 Global-MMLU multiple-choice questions (90 tagged Africa, 90 Europe) matched on subject, difficulty and cultural-sensitivity label, evaluated across 7 LLMs (2,520 model–question records). Stated confidence (0–100) is the primary calibration signal, with accuracy, Calibration Hit Rate, ECE, Brier score and AUROC reported per region.</p>
+                        <p class="project-result"><strong>Result:</strong> Under source control the “Africa overconfidence” signature does not appear: accuracy 87.5% vs 85.6% (p = .364), wrong-answer confidence 0.761 vs 0.832 (permutation p = .726), confident errors 10.5% vs 13.6%. Calibration varies by model, not uniformly by region (minimum detectable effect d ≈ 0.43). Cost ~$0.66, zero human annotation; dataset and code hash-frozen.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/saaga23/source-controlled-regional-calibration" target="_blank" rel="noopener">Code &amp; Data</a>
+                            <a href="https://github.com/saaga23/afriknow" target="_blank" rel="noopener">Earlier Audit</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-header">
+                            <h3>ProverbGap</h3>
+                            <span class="project-tag">Cultural AI · NLP</span>
+                        </div>
+                        <p class="project-problem"><strong>Problem:</strong> A model can pass a translation test while failing the real test: knowing what a saying means in its culture, when it applies, and why.</p>
+                        <p class="project-approach"><strong>Approach:</strong> Lead a team of five in ML Collective building multiple-choice and open-ended evaluation for Yoruba and Arabic proverbs, with a distractor strategy that separates near-miss paraphrases from clearly wrong meanings. Corpus collected March–May 2026: English 2,278, Arabic 913, Yoruba 3,974 records.</p>
+                        <p class="project-result"><strong>Result:</strong> A 180-question pilot (15 proverbs) showed that in 27.8% (50/180) of questions, four auditing models confidently agreed on a wrong answer. Reported as a weakness of the items rather than hidden. Phase 2 design under review; the human annotation app exists, with zero annotations collected so far.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/saaga23/proverbgap-cultural-reasoning" target="_blank" rel="noopener">Research Record</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-header">
+                            <h3>When Models Disagree</h3>
+                            <span class="project-tag">MT Evaluation · African Languages</span>
+                        </div>
+                        <p class="project-problem"><strong>Problem:</strong> Reference-free quality estimation for African-language machine translation is attractive where human-labelled data is scarce. Could disagreement between independent LLM providers act as a free quality signal?</p>
+                        <p class="project-approach"><strong>Approach:</strong> Translated 1,012 FLORES-200 English sentences into Yoruba, Swahili and Hausa with five LLM providers via OpenRouter. Embedded translations with LaBSE, clustered them at cosine ≥ 0.8, and measured semantic-cluster entropy (CMDE); tested it against metric labels, simple baselines and human direct assessment (SSA-MTE), with provider-availability audits.</p>
+                        <p class="project-result"><strong>Result:</strong> CMDE separates metric-flagged low quality weakly (AUC 0.631, 95% CI 0.611–0.649); simple baselines match or beat it (0.667–0.672). Correlations with human judgement are weak (Yoruba ρ = −0.181, Hausa −0.092, Swahili −0.012), and the capability-controlled residual AUC of 0.463 is below chance. Conclusion: a conditional, ensemble-dependent heuristic, not a universal quality metric.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/saaga23/when-models-disagree" target="_blank" rel="noopener">Code &amp; Data</a>
                         </div>
                     </article>
 
@@ -57,7 +101,7 @@
                         </div>
                         <p class="project-problem"><strong>Problem:</strong> Industrial LLM-generated safety instructions can silently drop critical constraints (negation, modality, conditions), creating liability and safety risks.</p>
                         <p class="project-approach"><strong>Approach:</strong> Designed GSE, a neuro-symbolic metric operating on the signed Laplacian of sentence dependency-parse graphs. Detects safety-critical semantic corruption in real time using spectral entropy deltas and a hybrid logistic classifier with 11 structural features.</p>
-                        <p class="project-result"><strong>Result:</strong> Hybrid classifier achieves ROC-AUC 0.903 (F1=0.835), outperforming BLEU (0.612) and BERTScore (0.622) by ~0.29 AUC points. Sub-10ms latency per pair. Produces bootstrap confidence intervals compatible with EU AI Act Article 9. Selected for IEEE IES Generative AI Challenge 2026.</p>
+                        <p class="project-result"><strong>Result:</strong> Hybrid classifier achieves ROC-AUC 0.903 (F1 = 0.835), outperforming BLEU (0.612) and BERTScore (0.622) by ~0.29 AUC points. Sub-10 ms latency per pair. Produces bootstrap confidence intervals compatible with EU AI Act Article 9. Selected for IEEE IES Generative AI Challenge 2026.</p>
                         <div class="project-links">
                             <a href="https://github.com/saaga23/mech-interp-safety-demo" target="_blank" rel="noopener">Code</a>
                         </div>
@@ -65,37 +109,64 @@
 
                     <article class="project-card">
                         <div class="project-header">
-                            <h3>AfriKnow</h3>
-                            <span class="project-tag">LLM Evaluation · Ethics</span>
+                            <h3>Infrastructure-Aware Robustness Benchmark</h3>
+                            <span class="project-tag">Robustness · Vision &amp; NLP</span>
                         </div>
-                        <p class="project-problem"><strong>Problem:</strong> Are LLMs systematically overconfident about African knowledge? The "Africa is overconfident" narrative suggests models are more wrong-but-confident on African topics.</p>
-                        <p class="project-approach"><strong>Approach:</strong> Built a 2,520-record calibration audit comparing African vs European knowledge splits across seven LLMs (Claude-Sonnet-4.6, DeepSeek-V3.2, Gemini-2.5-Flash-Lite, Gemma-4-31B, GPT-4o-mini, GPT-4.1-Nano, Llama-3.3-70B) sourced from Global-MMLU. Measures verbalized confidence (VCE), Expected Calibration Error (ECE), Brier score, and confidence-hit ratio using mixed-effects models.</p>
-                        <p class="project-result"><strong>Result:</strong> The "Africa is overconfident" pattern is largely an artifact of benchmark source selection. Once you compare like-with-like and control for the source of the benchmark, the calibration gap vanishes. Deployed end-to-end at ~$0.66 with zero human annotation.</p>
+                        <p class="project-problem"><strong>Problem:</strong> AI models are routinely tested in clean conditions, while African deployments involve low lighting, cheap scanners, narrow bandwidth and multilingual keyboards.</p>
+                        <p class="project-approach"><strong>Approach:</strong> Benchmarked vision and NLP models under noise drawn from these conditions, with around 900 controlled experiments (10 seeds, five severity levels), in work with Jesuyanmife Egbewale.</p>
+                        <p class="project-result"><strong>Result:</strong> Noise type determined risk far more than noise intensity: simulated low light cut vision accuracy by 59–71 percentage points, while JPEG compression cost less than 7. Presented orally at Data Science Africa 2026, Makerere University, Kampala.</p>
                         <div class="project-links">
-                            <a href="https://github.com/saaga23" target="_blank" rel="noopener">Code (upcoming)</a>
+                            <a href="https://www.datascienceafrica.org/dsa-summer-schools/dsa-2026-workshop-schedule" target="_blank" rel="noopener">Programme</a>
                         </div>
                     </article>
 
                     <article class="project-card">
                         <div class="project-header">
-                            <h3>ProverbEval-Yoruba</h3>
-                            <span class="project-tag">Cultural AI · NLP</span>
+                            <h3>AfriVoice Triage</h3>
+                            <span class="project-tag">Voice AI · Healthcare</span>
                         </div>
-                        <p class="project-problem"><strong>Problem:</strong> Do LLMs understand culturally embedded meaning, or do they rely on Westernized shortcuts when reasoning about non-Western knowledge?</p>
-                        <p class="project-approach"><strong>Approach:</strong> Constructed a 3,000+ Yoruba proverb benchmark with a Quality Control Layer (expert human validation). Benchmarked GPT-4o, Gemini, and DeepSeek under explicit Chain-of-Thought prompting.</p>
-                        <p class="project-result"><strong>Result:</strong> Exposes Westernized bias ("Cultural Hallucination") in state-of-the-art models. Targeting EACL 2027.</p>
+                        <p class="project-problem"><strong>Problem:</strong> Patients in African clinics mix languages mid-sentence, while most voice triage demos assume one language and stop at transcription.</p>
+                        <p class="project-approach"><strong>Approach:</strong> Built an agentic voice triage pipeline for the MLC (Africa) × Intron Agentic Voice AI Challenge 2026. Intron Sahara v2 transcribes code-switched speech in any mix of English, Swahili, Yoruba, Hausa, Igbo, Pidgin, Shona and Kinyarwanda; a LangGraph agent classifies intent and urgency with a deterministic multilingual emergency safety net; the app returns voice guidance plus a structured triage handoff card. Next.js, TypeScript, Tailwind.</p>
+                        <p class="project-result"><strong>Result:</strong> On 120 real AfriSwitch utterances: Sahara v2 WER 0.603 (7.4 s) vs Whisper large-v3 0.692 (79.6 s) vs wav2vec2 XLS-R-53 0.853 (3.1 s). Sahara leads overall and on Hausa, Swahili and Yoruba; Whisper leads on Pidgin, Igbo and Shona. Live app and benchmark runner deployed on Vercel.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/saaga23/afrivoice-triage" target="_blank" rel="noopener">Code</a>
+                            <a href="https://app-phi-one-ah0g1z34ov.vercel.app" target="_blank" rel="noopener">Live App</a>
+                        </div>
                     </article>
 
                     <article class="project-card">
                         <div class="project-header">
-                            <h3>Beyond Hallucination: Parameter-Free Yoruba Translation</h3>
-                            <span class="project-tag">Low-Resource NLP · Green AI</span>
+                            <h3>AraBLOOM Arabic Document Intelligence Leaderboard</h3>
+                            <span class="project-tag">Document AI · Evaluation</span>
                         </div>
-                        <p class="project-problem"><strong>Problem:</strong> Neural machine translation models for low-resource languages like Yoruba require expensive GPU inference and still hallucinate.</p>
-                        <p class="project-approach"><strong>Approach:</strong> Replaced neural generation with a two-stage parameter-free pipeline: BM25 sparse filtering (k=50, &lt;40ms) + Normalized Compression Distance (NCD) re-ranking using gzip compression.</p>
-                        <p class="project-result"><strong>Result:</strong> BLEU 32.40 vs NLLB-200-600M's 8.78 on OPUS-100 Yoruba. Bootstrap resampling (N=1,000) confirms p &lt; 0.05. Stable across sentence lengths. Runs on commodity CPUs.</p>
+                        <p class="project-problem"><strong>Problem:</strong> Arabic document-understanding results are hard to compare because numbers are scattered across papers and evaluation setups.</p>
+                        <p class="project-approach"><strong>Approach:</strong> Built a public Gradio leaderboard on Hugging Face Spaces comparing results from an open Arabic Document AI benchmark (AraBLOOM, formerly ADIP), during a research fellowship at the Fatima Institute for Global AI Research.</p>
+                        <p class="project-result"><strong>Result:</strong> Live, public leaderboard for reproducible comparison of Arabic OCR and document-understanding models. Manuscript in preparation.</p>
                         <div class="project-links">
-                            <a href="https://github.com/saaga23" target="_blank" rel="noopener">Code (upcoming)</a>
+                            <a href="https://huggingface.co/spaces/saaga/adip-ocr-leaderboard" target="_blank" rel="noopener">Leaderboard</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-header">
+                            <h3>African Cultural-Evidence Mapping</h3>
+                            <span class="project-tag">Cultural AI · Corpus</span>
+                        </div>
+                        <p class="project-problem"><strong>Problem:</strong> Benchmarks that claim to test cultural knowledge often give little account of which cultural domains they actually cover.</p>
+                        <p class="project-approach"><strong>Approach:</strong> Audited Murdock's (1959) African Classification and compiled a 2,312-record corpus spanning all 56 chapters, as part of the Fatima Institute for Global AI Research fellowship.</p>
+                        <p class="project-result"><strong>Result:</strong> A structured 2,312-record evidence base for examining benchmark coverage across the full span of Murdock's cultural chapters.</p>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-header">
+                            <h3>PrivacySIM Reproduction</h3>
+                            <span class="project-tag">Reproducibility · Evaluation</span>
+                        </div>
+                        <p class="project-problem"><strong>Problem:</strong> Is one headline claim in PrivacySIM (arXiv:2605.12147v2, Table 3) reproducible?</p>
+                        <p class="project-approach"><strong>Approach:</strong> For the NeurIPS 2026 × Hugging Face ML Intern Repro hackathon, pinned the paper version, author code commit, dataset revision and claim-list row, and wrote manifest-audit, smoke-test and analysis scripts with six execution gates (manifest audit → smoke test → cost approval → full run → independent validation → publication).</p>
+                        <p class="project-result"><strong>Result:</strong> In progress. No experiment has been completed yet and no accuracy number exists; all scripts are untested and the repository says so explicitly.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/saaga23/privacysim-neurips-2026-reproduction" target="_blank" rel="noopener">Code</a>
                         </div>
                     </article>
 
@@ -104,8 +175,8 @@
                             <h3>context-rs</h3>
                             <span class="project-tag">Systems · Rust</span>
                         </div>
-                        <p class="project-problem"><strong>Problem:</strong> High-level context-management wrappers add overhead and memory pressure in resource-constrained deployments.</p>
-                        <p class="project-approach"><strong>Approach:</strong> Implemented a robust context-management layer in Rust prioritizing execution speed and memory safety over high-level abstractions. Built for the Rust Africa Hackathon 2026.</p>
+                        <p class="project-problem"><strong>Problem:</strong> LLM pipelines need a compact, structured view of a codebase that fits a fixed context budget.</p>
+                        <p class="project-approach"><strong>Approach:</strong> Built a Rust CLI that traces module dependencies and builds XML context payloads for LLMs, prioritising execution speed and memory safety. Built for the Rust Africa Hackathon 2026.</p>
                         <div class="project-links">
                             <a href="https://github.com/saaga23/context-rs" target="_blank" rel="noopener">GitHub</a>
                         </div>
@@ -113,21 +184,11 @@
 
                     <article class="project-card">
                         <div class="project-header">
-                            <h3>Military Predictive Analytics Dashboard</h3>
-                            <span class="project-tag">Data Engineering · Security</span>
-                        </div>
-                        <p class="project-problem"><strong>Problem:</strong> Operational logistics data fragmented across multiple battalions with no unified command-level view.</p>
-                        <p class="project-approach"><strong>Approach:</strong> Architected a secure Python + Streamlit dashboard consolidating live feeds from multiple units. Implemented strict Role-Based Access Control (RBAC) with audit logging.</p>
-                        <p class="project-result"><strong>Result:</strong> Reduced equipment-downtime reporting lag from 3 weeks to 48 hours. 18+ months of continuous operation with zero data breaches.</p>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-header">
                             <h3>RenAIssance OCR Pipeline</h3>
                             <span class="project-tag">Heritage Tech · OCR</span>
                         </div>
-                        <p class="project-problem"><strong>Problem:</strong> African manuscripts and historical documents remain undigitized due to lack of specialized OCR tools for regional scripts and layouts.</p>
-                        <p class="project-approach"><strong>Approach:</strong> Building a Masked Autoencoder (MAE)-based OCR pipeline for African manuscript digitization. Part of the broader RenAIssance initiative.</p>
+                        <p class="project-problem"><strong>Problem:</strong> Historical manuscripts and archives remain undigitised partly because OCR tools are not tuned to early modern scripts, layouts and orthography.</p>
+                        <p class="project-approach"><strong>Approach:</strong> Building a self-supervised Masked Autoencoder (MAE) and confidence-gated OCR pipeline for 17th-century Spanish historical archives, as part of the RenAIssance initiative.</p>
                         <div class="project-links">
                             <a href="https://github.com/saaga23/RenAIssance-MAE-OCR-Pipeline" target="_blank" rel="noopener">GitHub</a>
                         </div>
@@ -139,7 +200,14 @@
 
     <footer class="footer">
         <div class="container">
-            <p> Sunday Aspita Abraham. Built with care. Last updated: August 2026.</p>
+            <p class="footer-links">
+                <a href="https://github.com/saaga23" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://scholar.google.com/citations?user=jpFcUVcAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+                <a href="https://huggingface.co/saaga" target="_blank" rel="noopener">Hugging Face</a>
+                <a href="https://www.linkedin.com/in/aspita-sunday-0b63051b3/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="mailto:godwinsunday11223@gmail.com">Email</a>
+            </p>
+            <p>© 2026 Sunday Aspita Abraham · Last updated: December 2026</p>
         </div>
     </footer>
 
