@@ -22,4 +22,17 @@ document.addEventListener('DOMContentLoaded', () => {
       toggle.focus();
     }
   });
+
+  document.querySelectorAll('.bibtex-copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.closest('.bibtex-body').querySelector('code');
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+      } catch (err) {
+        btn.textContent = 'Select and copy';
+      }
+    });
+  });
 });

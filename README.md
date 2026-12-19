@@ -25,9 +25,17 @@ Personal research portfolio of **Sunday Aspita Abraham** — AI Researcher (Comp
 ├── js/
 │   └── main.js         # Minimal JS (mobile nav toggle, aria-expanded, Escape to close)
 ├── assets/
-│   └── cv/
-│       └── Sunday_Aspita_Abraham_CV.pdf  # Downloadable CV (updated December 2026)
-└── screenshot-homepage.png  # Homepage screenshot (optional preview asset)
+│   ├── cv/
+│   │   └── Sunday_Aspita_Abraham_CV.pdf  # Downloadable CV (updated December 2026)
+│   └── img/
+│       ├── profile.jpg                   # Hero portrait
+│       ├── og-card.png                   # Social sharing card (1200×630)
+│       ├── favicon.svg                   # SA monogram favicon
+│       └── apple-touch-icon.png          # iOS home-screen icon
+├── 404.html            # Custom 404 page (served automatically by GitHub Pages)
+├── robots.txt          # Crawler rules + sitemap reference
+├── sitemap.xml         # Page index for search engines
+└── screenshot-homepage.png  # Homepage preview image
 ```
 
 ## Updating Content

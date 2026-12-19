@@ -55,7 +55,8 @@ a:hover {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+summary:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
   border-radius: 4px;
@@ -173,13 +174,35 @@ li a {
 /* Hero */
 .hero {
   padding: 7.5rem 0 3.25rem;
-  text-align: center;
   background: linear-gradient(180deg, #eef4ff 0%, rgba(255, 255, 255, 0) 100%);
 }
 
-.hero-content {
-  max-width: 760px;
+.hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 2.75rem;
+  max-width: 780px;
   margin: 0 auto;
+}
+
+.hero-photo {
+  flex: 0 0 200px;
+}
+
+.hero-photo img {
+  display: block;
+  width: 200px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 4px solid #ffffff;
+  background: var(--color-bg);
+  box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.22), 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.hero-content {
+  max-width: 520px;
+  margin: 0;
 }
 
 .hero h1 {
@@ -201,7 +224,7 @@ li a {
   font-size: 1rem;
   color: var(--color-text-secondary);
   max-width: 620px;
-  margin: 0 auto 0.5rem;
+  margin: 0 0 0.5rem;
 }
 
 .hero-meta {
@@ -213,7 +236,7 @@ li a {
 .hero-links {
   display: flex;
   gap: 0.6rem;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
 }
 
@@ -498,6 +521,61 @@ li a {
 .pub-links a::after,
 .project-links a::after {
   content: " \2192";
+}
+
+/* BibTeX */
+.pub-bibtex {
+  margin-top: 0.85rem;
+}
+
+.pub-bibtex summary {
+  display: inline-block;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.pub-bibtex summary:hover {
+  color: var(--color-accent-hover);
+}
+
+.bibtex-body {
+  position: relative;
+  margin-top: 0.6rem;
+}
+
+.bibtex-copy {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.6rem;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.bibtex-copy:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.bibtex-body pre {
+  margin: 0;
+  padding: 1.9rem 1rem 0.9rem;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
 }
 
 /* Group headings inside a page */
@@ -981,6 +1059,29 @@ li a {
   font-weight: 700;
 }
 
+/* 404 */
+.notfound {
+  text-align: center;
+  padding: 6.5rem 0 5rem;
+}
+
+.notfound-code {
+  font-size: clamp(4rem, 12vw, 6.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--color-accent);
+  margin-bottom: 0.75rem;
+}
+
+.notfound .section-lead {
+  margin: 0 auto 1.75rem;
+}
+
+.notfound .hero-links {
+  justify-content: center;
+}
+
 /* Footer */
 .footer {
   padding: 2rem 0 2.25rem;
@@ -1035,6 +1136,31 @@ li a {
 
   .hero {
     padding: 5.5rem 0 2.75rem;
+  }
+
+  .hero-inner {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .hero-photo {
+    flex: none;
+  }
+
+  .hero-photo img {
+    width: 150px;
+    height: 195px;
+  }
+
+  .hero-tagline,
+  .hero-content {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-links {
+    justify-content: center;
   }
 
   .section {
