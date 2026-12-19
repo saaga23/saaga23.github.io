@@ -27,6 +27,8 @@ Personal research portfolio of **Sunday Aspita Abraham** — AI Researcher (Comp
 ├── assets/
 │   ├── cv/
 │   │   └── Sunday_Aspita_Abraham_CV.pdf  # Downloadable CV (updated December 2026)
+│   ├── certificates/
+│   │   └── neurips-2026-ml-intern-repro-participation.png
 │   └── img/
 │       ├── profile.jpg                   # Hero portrait
 │       ├── og-card.png                   # Social sharing card (1200×630)
